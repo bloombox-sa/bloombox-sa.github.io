@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بلوم بوكس BloomBox</title>
+<meta name="description" content="بلوم بوكس — بوكسات ألبومات فاخرة بخامات الجلد والمخمل والقماش والخشب. اطلب أونلاين وأرسل طلبك على واتساب.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=El+Messiri:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, gift-like, calm — a wedding keepsake shop
+   IDEA: the page behaves like the BloomBox price card: cream paper, rose ribbons, brown lettering
+   PICTURE: a fanned stack of real boxes under the round logo
+   COLOUR and TYPE: cream ground, dusty rose ribbons, cocoa ink; El Messiri titles, Almarai body
+   LAYOUT: hero, shapes gallery with chips, two price ribbons, order builder + cart, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf3ee,#1f1614);--paper:light-dark(#fffaf6,#2a1f1c);--ink:light-dark(#4a2f27,#f4e7e0);
+--muted:light-dark(#8b6f65,#c6aca2);--line:light-dark(#efdcd3,#45332e);--rose:light-dark(#bf7a7b,#d99293);
+--rose-d:light-dark(#a35f60,#e7a7a8);--rose-l:light-dark(#f6e2df,#3a2724);--on-rose:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Almarai,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"El Messiri",Almarai,serif;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;border:0;font:700 16px Almarai,sans-serif;cursor:pointer;text-decoration:none;background:var(--rose);color:var(--on-rose);transition:transform .15s,background .15s}
+.btn:hover{background:var(--rose-d)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--rose)}
+.btn.ghost:hover{background:var(--rose-l)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+:focus-visible{outline:3px solid var(--rose-d);outline-offset:2px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px);max-width:1340px;margin:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px "El Messiri",serif}
+.brand img{width:46px;height:46px}
+nav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-size:15px}
+nav a:hover{background:var(--rose-l)}
+.cartbtn{position:relative}
+.cartbtn b{position:absolute;top:-4px;inset-inline-start:-4px;background:var(--ink);color:var(--bg);border-radius:99px;min-width:22px;height:22px;font-size:12px;display:grid;place-items:center}
+@media(max-width:700px){nav a:not(.keep){display:none}.brand span{display:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .logo{width:clamp(130px,16vw,180px);margin-bottom:18px;filter:drop-shadow(0 8px 18px rgb(120 60 60/.18))}
+.hero h1{font-size:clamp(34px,5vw,52px);margin-bottom:14px}
+.hero p{color:var(--muted);font-size:17px;max-width:34em;margin:0 0 24px}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.stack{position:relative;aspect-ratio:1/0.9}
+.stack img{position:absolute;width:52%;border-radius:18px;box-shadow:0 18px 40px rgb(90 50 40/.22);border:6px solid var(--paper);object-fit:cover;aspect-ratio:3/4}
+.stack img:nth-child(1){inset-inline-start:0;top:12%;transform:rotate(5deg)}
+.stack img:nth-child(2){inset-inline-start:24%;top:0;z-index:2}
+.stack img:nth-child(3){inset-inline-end:0;top:14%;transform:rotate(-5deg)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero .logo{margin-inline:auto}.hero .acts{justify-content:center}.hero p{margin-inline:auto}}
+.ribbon{display:inline-block;background:var(--rose);color:var(--on-rose);padding:4px 18px;border-radius:999px;font-size:14px;margin-bottom:12px}
+.head{text-align:center;margin-bottom:26px}.head p{color:var(--muted);margin:8px 0 0}
+/* gallery */
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:24px}
+.chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:42px;font:15px Almarai,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:var(--on-rose)}
+.cat{margin-bottom:34px}.cat h3{font-size:24px;margin-bottom:4px}.cat>p{color:var(--muted);margin:0 0 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card button.ph{border:0;padding:0;background:none;cursor:zoom-in}
+.card img{aspect-ratio:4/5;width:100%;object-fit:cover}
+.card .meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .meta span{font-size:15px;flex:1}
+.card .meta small{color:var(--muted)}
+.card .ph{position:relative}.card .ph.sold img{filter:grayscale(.85);opacity:.6}
+.card .ph.sold::after{content:"نفذت الكمية";position:absolute;top:12px;inset-inline-start:12px;background:var(--ink);color:var(--bg);padding:4px 14px;border-radius:999px;font:700 13px Almarai,sans-serif}
+.btn:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+.top{position:fixed;bottom:86px;inset-inline-start:22px;z-index:30;width:48px;height:48px;border-radius:50%;border:0;background:var(--rose);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgb(90 50 40/.25);opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s}
+.top.on{opacity:1;pointer-events:auto;transform:none}.top:hover{background:var(--rose-d)}
+/* prices */
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;max-width:980px;margin:auto}
+.pbox{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px}
+.pbox .ribbon{display:table;margin:0 auto 14px}
+.prow{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 6px;margin-bottom:10px}
+.prow span{flex:1;padding-inline-start:12px;font-size:15px}
+.prow b{background:var(--rose);color:var(--on-rose);border-radius:999px;padding:6px 16px;white-space:nowrap}
+.extra{max-width:980px;margin:22px auto 0;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--rose-l);border-radius:22px;padding:16px 22px}
+.extra b{white-space:nowrap;font-size:18px}
+/* order */
+.order{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.order{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px)}
+.panel h3{font-size:24px;margin-bottom:16px}
+.f{margin-bottom:16px}
+.f>label,.f>.lb{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
+input,select,textarea{width:100%;font:16px Almarai,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;min-height:46px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--rose);outline:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+.shape{display:flex;gap:14px;align-items:center;border:1.5px dashed var(--rose);border-radius:16px;padding:12px;background:var(--bg)}
+.shape img{width:84px;height:100px;object-fit:cover;border-radius:10px;flex:none}
+.shape .ph0{width:84px;height:100px;border-radius:10px;background:var(--rose-l);display:grid;place-items:center;color:var(--rose-d);font-size:13px;text-align:center;flex:none}
+.shape .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1;min-width:90px;position:relative}
+.seg input{position:absolute;inset:0;width:1px;height:1px;min-height:0;padding:0;opacity:0;pointer-events:none}
+.seg span{display:flex;justify-content:center;align-items:center;min-height:44px;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;background:var(--bg)}
+.seg input:checked+span{background:var(--rose);color:var(--on-rose);border-color:var(--rose)}
+.seg input:focus-visible+span{outline:3px solid var(--rose-d)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--rose);background:var(--paper);color:var(--ink);font-size:20px;cursor:pointer}
+.qty input{width:72px;text-align:center}
+.err{color:#c0392b;font-size:14px;min-height:20px;margin:4px 0 0}
+.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0}
+.items{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.it{display:flex;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:10px}
+.it img{width:62px;height:76px;object-fit:cover;border-radius:10px;flex:none}
+.it .d{flex:1;font-size:14px;line-height:1.55}.it .d b{font-size:15px}
+.it .d small{color:var(--muted);display:block}
+.it .x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:14px;align-self:flex-start;min-height:32px;text-decoration:underline}
+.it .p{white-space:nowrap;font-weight:800}
+.empty{color:var(--muted);text-align:center;padding:24px 8px;border:1.5px dashed var(--line);border-radius:16px;margin-bottom:16px}
+.total{display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--line);padding-top:14px;margin-top:6px;font-size:20px;font-weight:800}
+.note{background:var(--rose-l);border-radius:14px;padding:10px 14px;font-size:14px;margin:12px 0}
+.send{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.send .btn{width:100%}
+.hint{color:var(--muted);font-size:13px;margin-top:10px}
+/* footer */
+footer{background:var(--rose);color:var(--on-rose);text-align:center}
+footer .wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+footer img{width:96px}
+footer .links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+footer .btn{background:var(--paper);color:var(--ink)}
+footer small{opacity:.85}
+.fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 20px rgb(0 0 0/.25)}
+/* lightbox + toast */
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,720px)}
+dialog::backdrop{background:rgb(30 15 12/.78)}
+dialog img{max-height:84vh;border-radius:16px}
+dialog .cl{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font-size:22px;cursor:pointer}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;z-index:40;transition:transform .3s;max-width:92vw;text-align:center}
+.toast:empty{visibility:hidden}.toast.on{transform:translate(-50%,0)}
+.hidden{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#top"><img src="logo.png" alt="شعار بلوم بوكس"><span>بلوم بوكس</span></a>
+    <nav>
+      <a href="#shapes">الأشكال</a>
+      <a href="#prices">الأسعار</a>
+      <a href="#order">اطلب الآن</a>
+      <a href="#contact">تواصل</a>
+      <a class="keep btn sm cartbtn" href="#cart">السلة <b id="cartCount">0</b></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band"><div class="wrap hero">
+  <div>
+    <img class="logo" src="logo.png" alt="بلوم بوكس">
+    <h1>بوكسات ألبومات تحفظ أجمل ذكرياتكم</h1>
+    <p>نصنع بوكسات الألبومات بخامات الجلد والمخمل والقماش والخشب، بألوان تختارونها وأسماء تُكتب بعناية. اختر الشكل والمقاس، وأرسل طلبك على واتساب.</p>
+    <div class="acts">
+      <a class="btn" href="#shapes">تصفّح الأشكال</a>
+      <a class="btn ghost" href="#order">اطلب الآن</a>
+    </div>
+  </div>
+  <div class="stack" aria-hidden="true">
+    <img src="drawer-1.jpg" alt="">
+    <img src="leather-4.jpg" alt="">
+    <img src="wood-1.jpg" alt="">
+  </div>
+</div></section>
+
+<section class="band" id="shapes" style="background:var(--paper)"><div class="wrap">
+  <div class="head"><span class="ribbon">أشكال البوكسات</span><h2>اختر الشكل اللي يعجبك</h2><p>اضغط على الصورة لتكبيرها، وعلى «اطلب هذا الشكل» لإضافته لطلبك.</p></div>
+  <div class="chips" id="chips"></div>
+  <div id="gallery"></div>
+</div></section>
+
+<section class="band" id="prices"><div class="wrap">
+  <div class="head"><span class="ribbon">قائمة الأسعار</span><h2>المقاسات والأسعار</h2></div>
+  <div class="prices" id="priceBoxes"></div>
+  <div class="extra"><span>كفرات مقاس A6، إضافة اختيارية بأي كمية</span><b>90 ريال</b></div>
+</div></section>
+
+<section class="band" id="order" style="background:var(--paper)"><div class="wrap">
+  <div class="head"><span class="ribbon">اطلب الآن</span><h2>صمّم بوكسك وأضفه للسلة</h2></div>
+  <div class="order">
+    <form class="panel" id="itemForm" novalidate>
+      <h3>تفاصيل البوكس</h3>
+      <div class="f"><span class="lb">شكل البوكس</span>
+        <div class="shape">
+          <div id="shapeThumb"><div class="ph0">لم يُختر<br>شكل بعد</div></div>
+          <div>
+            <div id="shapeName" style="font-weight:700">اختر شكلاً من المعرض أو أرفق صورة شكل غير موجود</div>
+            <div class="acts">
+              <a class="btn sm ghost" href="#shapes">اختر من المعرض</a>
+              <label class="btn sm ghost" for="upload">إرفاق صورة شكل غير موجود</label>
+              <input type="file" id="upload" accept="image/*" class="hidden">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="f"><span class="lb">نوع البوكس</span>
+        <div class="seg">
+          <label><input type="radio" name="type" value="box" checked><span>بوكس صندوق</span></label>
+          <label><input type="radio" name="type" value="wood"><span>بوكس خشب</span></label>
+        </div>
+      </div>
+      <div class="f"><label for="size">المقاس</label><select id="size"></select></div>
+      <div class="f" id="matWrap"><span class="lb">الخامة</span>
+        <div class="seg">
+          <label><input type="radio" name="mat" value="جلد"><span>جلد</span></label>
+          <label><input type="radio" name="mat" value="مخمل"><span>مخمل</span></label>
+          <label><input type="radio" name="mat" value="قماش"><span>قماش</span></label>
+        </div>
+      </div>
+      <div class="f"><label for="color">اللون المطلوب</label><input id="color" placeholder="مثال: وردي فاتح، رمادي، بيج…"></div>
+      <div class="f"><label for="names">طريقة الأسماء</label>
+        <select id="names">
+          <option>بدون أسماء</option>
+          <option>بصمة ذهبي</option><option>بصمة فضي</option><option>بصمة أسود</option>
+          <option>أسماء خشبية</option>
+          <option>قطعة معدنية ذهبي</option><option>قطعة معدنية فضي</option>
+          <option>قطعة خشبية</option>
+        </select>
+      </div>
+      <div class="f hidden" id="namesTxtWrap"><label for="namesTxt">الأسماء والتاريخ</label><input id="namesTxt" placeholder="مثال: نورة & أحمد ١٤٤٧/٦/٣"></div>
+      <div class="f"><span class="lb">الكمية</span>
+        <div class="qty"><button type="button" data-q="1" aria-label="زيادة">+</button><input id="qty" type="number" min="1" value="1" inputmode="numeric" aria-label="الكمية"><button type="button" data-q="-1" aria-label="إنقاص">−</button></div>
+      </div>
+      <div class="f"><label for="itemNote">ملاحظات على هذا البوكس (اختياري)</label><textarea id="itemNote" placeholder="أي تفاصيل أو طلبات خاصة"></textarea></div>
+      <div class="line"><span>سعر البوكس</span><b id="itemPrice">—</b></div>
+      <p class="err" id="itemErr"></p>
+      <button class="btn" style="width:100%" type="submit">أضف إلى السلة</button>
+    </form>
+
+    <div class="panel" id="cart">
+      <h3>سلة الطلب</h3>
+      <div class="items" id="items"></div>
+      <div class="empty" id="empty">السلة فارغة. أضف بوكساً من النموذج.</div>
+      <div class="f"><span class="lb">كفرات مقاس A6 (90 ريال للكفر)</span>
+        <div class="qty"><button type="button" data-c="1" aria-label="زيادة">+</button><input id="covers" type="number" min="0" value="0" inputmode="numeric" aria-label="عدد الكفرات"><button type="button" data-c="-1" aria-label="إنقاص">−</button></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label for="cName">الاسم</label><input id="cName" autocomplete="name"></div>
+        <div class="f"><label for="cPhone">رقم الجوال</label><input id="cPhone" type="tel" inputmode="tel" placeholder="05xxxxxxxx" autocomplete="tel"></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label for="cCity">المدينة</label><input id="cCity"></div>
+        <div class="f"><label for="cAddr">العنوان</label><input id="cAddr" placeholder="الحي، الشارع"></div>
+      </div>
+      <div class="f"><label for="cNote">ملاحظات عامة (اختياري)</label><textarea id="cNote"></textarea></div>
+      <div class="note">رسوم الشحن والتوصيل على العميل.</div>
+      <div class="total"><span>الإجمالي</span><span id="total">0 ريال</span></div>
+      <p class="err" id="sendErr"></p>
+      <div class="send">
+        <button class="btn" type="button" id="sendImg">إرسال الطلب كصورة</button>
+        <button class="btn ghost" type="button" id="sendPdf">إرسال الطلب كـ PDF</button>
+      </div>
+      <p class="hint">بعد الضغط اختر واتساب وأرسل الملف لرقم المصنع 0547727425. إذا لم تظهر المشاركة، يُحفظ الملف على جهازك ويُفتح واتساب لترفقه.</p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band" id="contact"><div class="wrap">
+  <img src="logo.png" alt="بلوم بوكس">
+  <h2 style="font-size:30px">تواصل مع بلوم بوكس</h2>
+  <div class="links">
+    <a class="btn" href="https://wa.me/966547727425">واتساب 0547727425</a>
+    <a class="btn" href="https://www.tiktok.com/@bloom.boox">تيك توك @bloom.boox</a>
+  </div>
+  <small>© بلوم بوكس BloomBox</small>
+</div></footer>
+
+<a class="fab" href="https://wa.me/966547727425" aria-label="واتساب"><svg width="30" height="30" viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5 2.4 3.6 5.7 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.3z"/></svg></a>
+
+<button class="top" id="toTop" aria-label="الرجوع لأعلى الصفحة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<dialog id="lb"><button class="cl" aria-label="إغلاق">×</button><img id="lbImg" alt=""></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const WA='966547727425', COVER=90;
+const SIZES={
+  box:[{k:'A4',t:'بوكس لألبوم مقاس A4+A6 (30×45)',p:370},{k:'A3',t:'بوكس لألبوم مقاس A3+A6 (30×60)',p:440},{k:'A5',t:'بوكس لألبوم مقاس A5+A6 (21×30)',p:270},{k:'MID',t:'بوكس لألبوم وسط (26×38)',p:290},{k:'PANO',t:'بوكس لألبوم بانوراما (30×80)',p:460}],
+  wood:[{k:'A4',t:'بوكس لألبوم مقاس A4+A6 (30×45)',p:390},{k:'A5',t:'بوكس لألبوم مقاس A5+A6 (21×30)',p:290},{k:'MID',t:'بوكس لألبوم وسط (26×38)',p:310}]};
+const SOLD=['drawer-9'];
+const TYPE={box:'بوكس صندوق',wood:'بوكس خشب'};
+const CATS=[
+ {id:'drawer',t:'صناديق بدرج',d:'طابقان: الألبوم في الأعلى، والألبوم الصغير والفلاش في الدرج.',type:'box',items:['وردي بدرج','موف بدرج وقفل','أبيض بدرج وأسماء خشبية','أزرق بدرج وأسماء خشبية','أبيض بدرج وقطعة معدنية','كريمي بغطاء أكريليك ودرج','كريمي بدرج ومقبض جلد','أزرق بدرج ومقبض جلد','مشجّر بدرج ومقبض جلد']},
+ {id:'lid',t:'صناديق بغطاء',d:'كتان وقماش بغطاء علوي، بقطعة أسماء أو حفر.',type:'box',items:['بيج بقطعة قماش','رمادي بأسماء معدنية فضي','كحلي بقطعة خشبية','بيج بقطعة جلد','كريمي بأسماء خشبية']},
+ {id:'slide',t:'صناديق منزلقة',d:'غلاف خارجي ودرج داخلي ينسحب بشريطة.',type:'box',items:['رمادي بداخل بنفسجي','كريمي بداخل جلد بني']},
+ {id:'leather',t:'جلد ومخمل',d:'تشطيب فاخر بخياطة ظاهرة وقطعة أسماء.',type:'box',items:['رمادي بأسماء معدنية','رمادي ماسي بقطعة ذهبية','أسود ماسي بقطعة ذهبية','بيج ماسي بقطعة ذهبية','ذهبي ماسي','رمادي بقطعة خشبية','بني بقطعة خشبية','مخمل رمادي بقطعة قماش']},
+ {id:'wood',t:'خشب وزجاج',d:'إطار خشب طبيعي بغطاء زجاجي يُظهر الألبوم.',type:'wood',items:['خشب وزجاج مفتوح','خشب وزجاج مغلق']}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('en-US')+' ريال';
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+
+/* gallery */
+const ALL=[];CATS.forEach(c=>c.items.forEach((n,i)=>ALL.push({id:c.id+'-'+(i+1),img:''+c.id+'-'+(i+1)+'.jpg',name:(c.id==='wood'?'':c.t+' — ')+n,type:c.type,cat:c.id})));
+$('#chips').innerHTML=[{id:'all',t:'الكل'},...CATS].map(c=>`<button class="chip" data-c="${c.id}" aria-pressed="${c.id==='all'}">${esc(c.t)}</button>`).join('');
+$('#gallery').innerHTML=CATS.map(c=>`<div class="cat" data-cat="${c.id}"><h3>${esc(c.t)}</h3><p>${esc(c.d)} <small>(${TYPE[c.type]})</small></p><div class="grid">${ALL.filter(a=>a.cat===c.id).map(a=>`<div class="card"><button class="ph${SOLD.includes(a.id)?' sold':''}" data-zoom="${a.img}" aria-label="تكبير الصورة"><img loading="lazy" src="${a.img}" alt="${esc(a.name)}"></button><div class="meta"><span>${esc(a.name.split(' — ').pop())}</span>${SOLD.includes(a.id)?'<button class="btn sm" disabled>نفذت الكمية</button>':`<button class="btn sm" data-pick="${a.id}">اطلب هذا الشكل</button>`}</div></div>`).join('')}</div></div>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.cat').forEach(d=>d.classList.toggle('hidden',b.dataset.c!=='all'&&d.dataset.cat!==b.dataset.c))});
+const lb=$('#lb');
+$('#gallery').addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z){$('#lbImg').src=z.dataset.zoom;lb.showModal();return}const p=e.target.closest('[data-pick]');if(p){const a=ALL.find(x=>x.id===p.dataset.pick);setShape({img:a.img,name:a.name,custom:false});setType(a.type);$('#order').scrollIntoView();toast('تم اختيار الشكل، أكمل التفاصيل')}});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('.cl'))lb.close()});
+
+/* prices */
+$('#priceBoxes').innerHTML=['box','wood'].map(k=>`<div class="pbox"><span class="ribbon">${TYPE[k]}</span>${SIZES[k].map(s=>`<div class="prow"><span>${esc(s.t)}</span><b>${s.p} ريال</b></div>`).join('')}</div>`).join('');
+
+/* item form */
+let shape=null;
+function setShape(s){shape=s;$('#shapeThumb').innerHTML=`<img src="${s.img}" alt="">`;$('#shapeName').textContent=s.name}
+function setType(t){document.querySelector(`input[name=type][value=${t}]`).checked=true;onType()}
+function curType(){return document.querySelector('input[name=type]:checked').value}
+function onType(){const t=curType(),prev=$('#size').value;$('#size').innerHTML='<option value="">اختر المقاس</option>'+SIZES[t].map(s=>`<option value="${s.k}">${esc(s.t)} — ${s.p} ريال</option>`).join('');if(SIZES[t].some(s=>s.k===prev))$('#size').value=prev;$('#matWrap').classList.toggle('hidden',t==='wood');updPrice()}
+function sizeObj(){return SIZES[curType()].find(s=>s.k===$('#size').value)}
+function q(){return Math.max(1,parseInt($('#qty').value)||1)}
+function updPrice(){const s=sizeObj();$('#itemPrice').textContent=s?fmt(s.p*q())+(q()>1?` (${q()} × ${s.p})`:''):'—'}
+document.querySelectorAll('input[name=type]').forEach(r=>r.addEventListener('change',onType));
+$('#size').addEventListener('change',updPrice);$('#qty').addEventListener('input',updPrice);
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{$('#qty').value=Math.max(1,q()+ +b.dataset.q);updPrice()}));
+$('#names').addEventListener('change',()=>$('#namesTxtWrap').classList.toggle('hidden',$('#names').value==='بدون أسماء'));
+$('#upload').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=700,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);setShape({img:c.toDataURL('image/jpeg',.82),name:'شكل مرفق من العميل (غير موجود في الموقع)',custom:true});toast('تم إرفاق الصورة')};im.src=r.result};r.readAsDataURL(f);e.target.value=''});
+onType();
+
+/* cart */
+let cart=[];try{cart=JSON.parse(localStorage.getItem('bb_cart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('bb_cart',JSON.stringify(cart))}catch(e){try{localStorage.setItem('bb_cart',JSON.stringify(cart.map(i=>i.custom?{...i,img:'logo.png'}:i)))}catch(_){}}};
+const covers=()=>Math.max(0,parseInt($('#covers').value)||0);
+const total=()=>cart.reduce((a,i)=>a+i.price*i.qty,0)+covers()*COVER;
+function render(){
+  $('#items').innerHTML=cart.map((i,n)=>`<div class="it"><img src="${esc(i.img)}" alt=""><div class="d"><b>${esc(i.sizeT)}</b><small>${esc(i.typeT)} · ${esc(i.name)}</small><small>الخامة: ${esc(i.mat)} · اللون: ${esc(i.color)}</small><small>الأسماء: ${esc(i.names)}${i.namesTxt?' — '+esc(i.namesTxt):''}</small>${i.note?`<small>ملاحظة: ${esc(i.note)}</small>`:''}<small>الكمية: ${i.qty}</small></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span class="p">${fmt(i.price*i.qty)}</span><button class="x" data-del="${n}">حذف</button></div></div>`).join('');
+  $('#empty').classList.toggle('hidden',cart.length>0);
+  $('#cartCount').textContent=cart.reduce((a,i)=>a+i.qty,0);
+  $('#total').textContent=fmt(total());
+}
+$('#items').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){cart.splice(+d.dataset.del,1);save();render()}});
+$('#covers').addEventListener('input',render);
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{$('#covers').value=Math.max(0,covers()+ +b.dataset.c);render()}));
+$('#itemForm').addEventListener('submit',e=>{e.preventDefault();const t=curType(),s=sizeObj(),mat=t==='wood'?'خشب وزجاج':(document.querySelector('input[name=mat]:checked')||{}).value,color=$('#color').value.trim(),nm=$('#names').value,nt=$('#namesTxt').value.trim();
+  const err=!shape?'اختر شكل البوكس من المعرض أو أرفق صورة':!s?'اختر المقاس':!mat?'اختر الخامة':!color?'اكتب اللون المطلوب':(nm!=='بدون أسماء'&&!nt)?'اكتب الأسماء والتاريخ':'';
+  $('#itemErr').textContent=err;if(err)return;
+  cart.push({img:shape.img,name:shape.name,custom:shape.custom,type:t,typeT:TYPE[t],sizeT:s.t,price:s.p,mat,color,names:nm,namesTxt:nm==='بدون أسماء'?'':nt,qty:q(),note:$('#itemNote').value.trim()});
+  save();render();$('#color').value='';$('#namesTxt').value='';$('#itemNote').value='';$('#qty').value=1;updPrice();
+  toast('أُضيف البوكس إلى السلة');if(innerWidth<900)$('#cart').scrollIntoView();});
+render();
+
+/* order image */
+const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+function wrap(ctx,text,maxW){const w=String(text).split(' '),out=[];let l='';for(const x of w){const t=l?l+' '+x:x;if(ctx.measureText(t).width>maxW&&l){out.push(l);l=x}else l=t}if(l)out.push(l);return out}
+async function buildCanvas(no,date,cust){
+  await document.fonts.ready;
+  const W=1080,P=56,F='Almarai, Tahoma, sans-serif',c=document.createElement('canvas'),ctx=c.getContext('2d');
+  ctx.font=`26px ${F}`;
+  const blocks=cart.map(i=>{const lines=[`${i.typeT} · ${i.name}`,`الخامة: ${i.mat} · اللون: ${i.color}`,`الأسماء: ${i.names}${i.namesTxt?' — '+i.namesTxt:''}`,i.note?`ملاحظة: ${i.note}`:'',`الكمية: ${i.qty} × ${i.price} ريال`].filter(Boolean).flatMap(l=>wrap(ctx,l,W-P*2-210));return{i,lines,h:Math.max(230,60+lines.length*38)+24}});
+  const custLines=[`الاسم: ${cust.name}`,`الجوال: ${cust.phone}`,`المدينة: ${cust.city}`,`العنوان: ${cust.addr}`,cust.note?`ملاحظات: ${cust.note}`:''].filter(Boolean).flatMap(l=>wrap(ctx,l,W-P*2-40));
+  const H=300+custLines.length*40+60+blocks.reduce((a,b)=>a+b.h,0)+(covers()?70:0)+230;
+  c.width=W;c.height=H;ctx.direction='rtl';ctx.textBaseline='top';
+  ctx.fillStyle='#fbf3ee';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#bf7a7b';ctx.fillRect(0,0,W,210);
+  const logo=await loadImg('logo.png');if(logo)ctx.drawImage(logo,P,25,160,160);
+  ctx.fillStyle='#fff';ctx.textAlign='right';ctx.font=`700 52px "El Messiri", ${F}`;ctx.fillText('طلب جديد — بلوم بوكس',W-P,44);
+  ctx.font=`28px ${F}`;ctx.fillText(`رقم الطلب: ${no}   ·   ${date}`,W-P,122);
+  let y=244;
+  ctx.fillStyle='#fffaf6';ctx.strokeStyle='#efdcd3';ctx.lineWidth=2;rr(ctx,P,y,W-P*2,custLines.length*40+40,22);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#4a2f27';ctx.font=`26px ${F}`;custLines.forEach((l,n)=>ctx.fillText(l,W-P-20,y+20+n*40));
+  y+=custLines.length*40+70;
+  for(const b of blocks){
+    ctx.fillStyle='#fffaf6';rr(ctx,P,y,W-P*2,b.h-24,22);ctx.fill();ctx.stroke();
+    const im=await loadImg(b.i.img);
+    if(im){ctx.save();rr(ctx,P+18,y+18,160,b.h-60,14);ctx.clip();const k=Math.max(160/im.width,(b.h-60)/im.height);ctx.drawImage(im,P+18+(160-im.width*k)/2,y+18+(b.h-60-im.height*k)/2,im.width*k,im.height*k);ctx.restore()}
+    ctx.fillStyle='#4a2f27';ctx.font=`800 30px ${F}`;ctx.fillText(b.i.sizeT,W-P-22,y+20);
+    ctx.font=`26px ${F}`;b.lines.forEach((l,n)=>ctx.fillText(l,W-P-22,y+66+n*38));
+    ctx.textAlign='left';ctx.fillStyle='#a35f60';ctx.font=`800 30px ${F}`;ctx.direction='ltr';ctx.fillText(`${(b.i.price*b.i.qty).toLocaleString('en-US')} SAR`,P+200,y+20);ctx.direction='rtl';ctx.textAlign='right';
+    y+=b.h;
+  }
+  if(covers()){ctx.fillStyle='#f6e2df';rr(ctx,P,y,W-P*2,50,25);ctx.fill();ctx.fillStyle='#4a2f27';ctx.font=`26px ${F}`;ctx.fillText(`كفرات مقاس A6: ${covers()} × 90 = ${covers()*COVER} ريال`,W-P-22,y+11);y+=70}
+  ctx.fillStyle='#bf7a7b';rr(ctx,P,y+10,W-P*2,90,45);ctx.fill();
+  ctx.fillStyle='#fff';ctx.font=`800 38px ${F}`;ctx.fillText('الإجمالي',W-P-34,y+32);ctx.textAlign='left';ctx.fillText(fmt(total()),P+34,y+32);ctx.textAlign='right';
+  ctx.fillStyle='#8b6f65';ctx.font=`24px ${F}`;ctx.fillText('رسوم الشحن والتوصيل على العميل.',W-P,y+124);
+  ctx.textAlign='center';ctx.fillText('BloomBox · بلوم بوكس · واتساب 0547727425',W/2,H-52);
+  return c;
+}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+async function send(kind){
+  const cust={name:$('#cName').value.trim(),phone:$('#cPhone').value.trim(),city:$('#cCity').value.trim(),addr:$('#cAddr').value.trim(),note:$('#cNote').value.trim()};
+  const err=!cart.length?'السلة فارغة، أضف بوكساً أولاً':!cust.name?'اكتب اسمك':!/^0?5\d{8}$|^\+?\d{9,15}$/.test(cust.phone.replace(/\s/g,''))?'اكتب رقم جوال صحيح':!cust.city?'اكتب المدينة':!cust.addr?'اكتب العنوان':'';
+  $('#sendErr').textContent=err;if(err)return;
+  const d=new Date(),no='BB-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
+  toast('جاري تجهيز الطلب…');
+  const c=await buildCanvas(no,d.toLocaleDateString('ar-SA-u-ca-gregory'),cust);
+  let blob,file;
+  if(kind==='pdf'&&window.jspdf){const pdf=new window.jspdf.jsPDF({unit:'px',format:[c.width,c.height],orientation:'portrait',hotfixes:['px_scaling']});pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,c.width,c.height);blob=pdf.output('blob');file=new File([blob],no+'.pdf',{type:'application/pdf'})}
+  else{blob=await new Promise(r=>c.toBlob(r,'image/png'));file=new File([blob],no+'.png',{type:'image/png'})}
+  const count=cart.reduce((a,i)=>a+i.qty,0);
+  const text=`طلب جديد — بلوم بوكس\nالاسم: ${cust.name}\nرقم الطلب: ${no}\nعدد البوكسات: ${count}\nالإجمالي: ${fmt(total())}`;
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});toast('اختر واتساب وأرسل لرقم المصنع');return}}catch(e){if(e.name==='AbortError')return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove()}catch(e){}
+  toast('حُفظ الملف، أرفقه في محادثة واتساب');
+  setTimeout(()=>{location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(text+'\n(مرفق ملف الطلب)')},900);
+}
+const tt=$('#toTop');addEventListener('scroll',()=>tt.classList.toggle('on',scrollY>600),{passive:true});tt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+$('#sendImg').addEventListener('click',()=>send('img'));
+$('#sendPdf').addEventListener('click',()=>send('pdf'));
+}
+</script>
+</body>
+</html>
