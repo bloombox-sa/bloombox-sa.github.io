@@ -141,6 +141,19 @@ dialog .cl{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;z-index:40;transition:transform .3s;max-width:92vw;text-align:center}
 .toast:empty{visibility:hidden}.toast.on{transform:translate(-50%,0)}
 .hidden{display:none!important}
+#done{max-width:min(92vw,460px)}#done::backdrop{background:rgb(30 15 12/.6)}.dn{text-align:center}.dn p{margin:4px 0}
+.bigno{font:800 clamp(24px,7vw,32px) Almarai,sans-serif;direction:ltr;color:var(--rose-d);margin:6px 0 4px;letter-spacing:.5px}
+#tRes{margin-top:18px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0 18px;counter-reset:st}
+.steps div{text-align:center;font-size:13px;color:var(--muted);position:relative;padding-top:38px}
+.steps div::before{counter-increment:st;content:counter(st);position:absolute;top:0;left:50%;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:var(--line);color:var(--muted);display:grid;place-items:center;font-weight:800}
+.steps div.ok{color:var(--ink)}.steps div.ok::before{background:var(--rose);color:#fff;content:"✓"}
+.steps div.cur{color:var(--ink);font-weight:800}.steps div.cur::before{background:var(--rose-d);color:#fff;box-shadow:0 0 0 5px var(--rose-l)}
+.stat{display:inline-block;padding:4px 14px;border-radius:999px;background:var(--rose-l);font-weight:800}
+.cancel{background:#fbe3e1;color:#a93226;border-radius:14px;padding:12px 14px;margin:12px 0}
+.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.money div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;font-size:13px;color:var(--muted)}
+.money b{display:block;font-size:17px;color:var(--ink);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -152,6 +165,7 @@ dialog .cl{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44
       <a href="#shapes">الأشكال</a>
       <a href="#prices">الأسعار</a>
       <a href="#order">اطلب الآن</a>
+      <a href="#track">تتبع طلبك</a>
       <a href="#contact">تواصل</a>
       <a class="keep btn sm cartbtn" href="#cart">السلة <b id="cartCount">0</b></a>
     </nav>
@@ -167,6 +181,7 @@ dialog .cl{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44
     <div class="acts">
       <a class="btn" href="#shapes">تصفّح الأشكال</a>
       <a class="btn ghost" href="#order">اطلب الآن</a>
+      <a class="btn ghost" href="#track">تتبع طلبك</a>
     </div>
   </div>
   <div class="stack" aria-hidden="true">
@@ -267,6 +282,17 @@ dialog .cl{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44
     </div>
   </div>
 </div></section>
+<section class="band" id="track"><div class="wrap" style="max-width:760px">
+  <div class="head"><span class="ribbon">تتبع طلبك</span><h2>وين وصل طلبك؟</h2><p>اكتب رقم الطلب ورقم الجوال اللي طلبت فيه.</p></div>
+  <form class="panel" id="trackForm" novalidate>
+    <div class="row2">
+      <div class="f"><label for="tNo">رقم الطلب</label><input id="tNo" placeholder="BB-261130-1234" dir="ltr" autocapitalize="characters"></div>
+      <div class="f"><label for="tPhone">رقم الجوال</label><input id="tPhone" type="tel" inputmode="tel" placeholder="05xxxxxxxx"></div>
+    </div>
+    <button class="btn" style="width:100%" type="submit">تتبع الطلب</button>
+    <div id="tRes" aria-live="polite"></div>
+  </form>
+</div></section>
 </main>
 
 <footer class="band" id="contact"><div class="wrap">
@@ -282,31 +308,28 @@ dialog .cl{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44
 <a class="fab" href="https://wa.me/966547727425" aria-label="واتساب"><svg width="30" height="30" viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5 2.4 3.6 5.7 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.3z"/></svg></a>
 
 <button class="top" id="toTop" aria-label="الرجوع لأعلى الصفحة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<dialog id="done"><div class="panel dn">
+  <h3>تم تجهيز طلبك</h3>
+  <p>رقم طلبك</p>
+  <div class="bigno" id="doneNo"></div>
+  <p class="hint" id="doneMsg">احتفظ بهذا الرقم لتتبع طلبك من قسم «تتبع طلبك».</p>
+  <div class="send" style="margin-top:16px">
+    <a class="btn" id="doneWa" href="#">افتح واتساب المصنع</a>
+    <a class="btn ghost" href="#track" id="doneTrack">تتبع طلبك</a>
+  </div>
+  <button class="btn ghost" type="button" id="doneClose" style="width:100%;margin-top:10px">إغلاق</button>
+</div></dialog>
 <dialog id="lb"><button class="cl" aria-label="إغلاق">×</button><img id="lbImg" alt=""></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="shared.js"></script>
 <script>
 {
-const WA='966547727425', COVER=90;
-const SIZES={
-  box:[{k:'A4',t:'بوكس لألبوم مقاس A4+A6 (30×45)',p:370},{k:'A3',t:'بوكس لألبوم مقاس A3+A6 (30×60)',p:440},{k:'A5',t:'بوكس لألبوم مقاس A5+A6 (21×30)',p:270},{k:'MID',t:'بوكس لألبوم وسط (26×38)',p:290},{k:'PANO',t:'بوكس لألبوم بانوراما (30×80)',p:460}],
-  wood:[{k:'A4',t:'بوكس لألبوم مقاس A4+A6 (30×45)',p:390},{k:'A5',t:'بوكس لألبوم مقاس A5+A6 (21×30)',p:290},{k:'MID',t:'بوكس لألبوم وسط (26×38)',p:310}]};
-const SOLD=['drawer-9'];
-const TYPE={box:'بوكس صندوق',wood:'بوكس خشب'};
-const CATS=[
- {id:'drawer',t:'صناديق بدرج',d:'طابقان: الألبوم في الأعلى، والألبوم الصغير والفلاش في الدرج.',type:'box',items:['وردي بدرج','موف بدرج وقفل','أبيض بدرج وأسماء خشبية','أزرق بدرج وأسماء خشبية','أبيض بدرج وقطعة معدنية','كريمي بغطاء أكريليك ودرج','كريمي بدرج ومقبض جلد','أزرق بدرج ومقبض جلد','مشجّر بدرج ومقبض جلد']},
- {id:'lid',t:'صناديق بغطاء',d:'كتان وقماش بغطاء علوي، بقطعة أسماء أو حفر.',type:'box',items:['بيج بقطعة قماش','رمادي بأسماء معدنية فضي','كحلي بقطعة خشبية','بيج بقطعة جلد','كريمي بأسماء خشبية']},
- {id:'slide',t:'صناديق منزلقة',d:'غلاف خارجي ودرج داخلي ينسحب بشريطة.',type:'box',items:['رمادي بداخل بنفسجي','كريمي بداخل جلد بني']},
- {id:'leather',t:'جلد ومخمل',d:'تشطيب فاخر بخياطة ظاهرة وقطعة أسماء.',type:'box',items:['رمادي بأسماء معدنية','رمادي ماسي بقطعة ذهبية','أسود ماسي بقطعة ذهبية','بيج ماسي بقطعة ذهبية','ذهبي ماسي','رمادي بقطعة خشبية','بني بقطعة خشبية','مخمل رمادي بقطعة قماش']},
- {id:'wood',t:'خشب وزجاج',d:'إطار خشب طبيعي بغطاء زجاجي يُظهر الألبوم.',type:'wood',items:['خشب وزجاج مفتوح','خشب وزجاج مغلق']}];
 const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>n.toLocaleString('en-US')+' ريال';
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
 
 /* gallery */
-const ALL=[];CATS.forEach(c=>c.items.forEach((n,i)=>ALL.push({id:c.id+'-'+(i+1),img:''+c.id+'-'+(i+1)+'.jpg',name:(c.id==='wood'?'':c.t+' — ')+n,type:c.type,cat:c.id})));
 $('#chips').innerHTML=[{id:'all',t:'الكل'},...CATS].map(c=>`<button class="chip" data-c="${c.id}" aria-pressed="${c.id==='all'}">${esc(c.t)}</button>`).join('');
 $('#gallery').innerHTML=CATS.map(c=>`<div class="cat" data-cat="${c.id}"><h3>${esc(c.t)}</h3><p>${esc(c.d)} <small>(${TYPE[c.type]})</small></p><div class="grid">${ALL.filter(a=>a.cat===c.id).map(a=>`<div class="card"><button class="ph${SOLD.includes(a.id)?' sold':''}" data-zoom="${a.img}" aria-label="تكبير الصورة"><img loading="lazy" src="${a.img}" alt="${esc(a.name)}"></button><div class="meta"><span>${esc(a.name.split(' — ').pop())}</span>${SOLD.includes(a.id)?'<button class="btn sm" disabled>نفذت الكمية</button>':`<button class="btn sm" data-pick="${a.id}">اطلب هذا الشكل</button>`}</div></div>`).join('')}</div></div>`).join('');
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.cat').forEach(d=>d.classList.toggle('hidden',b.dataset.c!=='all'&&d.dataset.cat!==b.dataset.c))});
@@ -392,23 +415,60 @@ async function buildCanvas(no,date,cust){
   return c;
 }
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+let pending=null;try{pending=JSON.parse(localStorage.getItem('bb_pending')||'null')}catch(e){}
+const done=$('#done');
+function finish(no,cust,text,shared){
+  try{localStorage.setItem('bb_last',JSON.stringify({no,phone:cust.phone}));localStorage.removeItem('bb_pending')}catch(e){}
+  pending=null;cart=[];save();$('#covers').value=0;render();
+  $('#tNo').value=no;$('#tPhone').value=cust.phone;
+  $('#doneNo').textContent=no;
+  $('#doneMsg').textContent=shared?'احتفظ بهذا الرقم لتتبع طلبك من قسم «تتبع طلبك».':'حُفظ ملف الطلب على جهازك. افتح واتساب المصنع وأرفقه، واحتفظ برقم الطلب للتتبع.';
+  $('#doneWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(text+(shared?'':'\n(مرفق ملف الطلب)'));
+  try{done.showModal()}catch(e){}
+}
+$('#doneClose').addEventListener('click',()=>done.close());
+$('#doneTrack').addEventListener('click',()=>done.close());
 async function send(kind){
   const cust={name:$('#cName').value.trim(),phone:$('#cPhone').value.trim(),city:$('#cCity').value.trim(),addr:$('#cAddr').value.trim(),note:$('#cNote').value.trim()};
   const err=!cart.length?'السلة فارغة، أضف بوكساً أولاً':!cust.name?'اكتب اسمك':!/^0?5\d{8}$|^\+?\d{9,15}$/.test(cust.phone.replace(/\s/g,''))?'اكتب رقم جوال صحيح':!cust.city?'اكتب المدينة':!cust.addr?'اكتب العنوان':'';
   $('#sendErr').textContent=err;if(err)return;
-  const d=new Date(),no='BB-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
+  const d=new Date(),sig=JSON.stringify([cart,covers(),cust]);
+  let no;
+  if(pending&&pending.sig===sig)no=pending.no;
+  else{no='BB-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);pending={no,sig};try{localStorage.setItem('bb_pending',JSON.stringify(pending))}catch(e){}}
   toast('جاري تجهيز الطلب…');
+  const order={no,name:cust.name,phone:cust.phone,city:cust.city,addr:cust.addr,note:cust.note,covers:covers(),total:total(),
+    items:cart.map(i=>({img:i.custom?'':i.img,imgData:i.custom&&/^data:/.test(i.img)?i.img:undefined,name:i.name,type:i.type,typeT:i.typeT,sizeT:i.sizeT,price:i.price,mat:i.mat,color:i.color,names:i.names,namesTxt:i.namesTxt,qty:i.qty,note:i.note}))};
+  if(API_URL)api('create',{order}).catch(()=>{});
   const c=await buildCanvas(no,d.toLocaleDateString('ar-SA-u-ca-gregory'),cust);
   let blob,file;
   if(kind==='pdf'&&window.jspdf){const pdf=new window.jspdf.jsPDF({unit:'px',format:[c.width,c.height],orientation:'portrait',hotfixes:['px_scaling']});pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,c.width,c.height);blob=pdf.output('blob');file=new File([blob],no+'.pdf',{type:'application/pdf'})}
   else{blob=await new Promise(r=>c.toBlob(r,'image/png'));file=new File([blob],no+'.png',{type:'image/png'})}
   const count=cart.reduce((a,i)=>a+i.qty,0);
   const text=`طلب جديد — بلوم بوكس\nالاسم: ${cust.name}\nرقم الطلب: ${no}\nعدد البوكسات: ${count}\nالإجمالي: ${fmt(total())}`;
-  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});toast('اختر واتساب وأرسل لرقم المصنع');return}}catch(e){if(e.name==='AbortError')return}
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});finish(no,cust,text,true);return}}catch(e){if(e.name==='AbortError')return}
   try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove()}catch(e){}
-  toast('حُفظ الملف، أرفقه في محادثة واتساب');
-  setTimeout(()=>{location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(text+'\n(مرفق ملف الطلب)')},900);
+  finish(no,cust,text,false);
 }
+/* tracking */
+try{const l=JSON.parse(localStorage.getItem('bb_last')||'null');if(l){$('#tNo').value=l.no;$('#tPhone').value=l.phone}}catch(e){}
+function renderTrack(o){
+  const steps=STATUSES.slice(0,5),k=steps.indexOf(o.status),rem=Math.max(0,o.total-o.paid);
+  $('#tRes').innerHTML=`<div class="line"><span>الطلب <b dir="ltr">${esc(o.no)}</b></span><span class="stat">${esc(o.status)}</span></div>
+  ${o.status==='ملغي'?'<div class="cancel">تم إلغاء هذا الطلب. للاستفسار تواصل معنا على واتساب.</div>':`<div class="steps">${steps.map((s,n)=>`<div class="${n<k?'ok':n===k?'cur':''}">${esc(s)}</div>`).join('')}</div>`}
+  <div class="items">${(o.items||[]).map(i=>`<div class="it"><img src="${esc(imgSrc(i.img))}" alt=""><div class="d"><b>${esc(i.sizeT)}</b><small>${esc(i.typeT)} · ${esc(i.name)}</small><small>الخامة: ${esc(i.mat)} · اللون: ${esc(i.color)} · الكمية: ${esc(i.qty)}</small></div></div>`).join('')}</div>
+  ${o.covers?`<p class="hint">كفرات A6: ${esc(o.covers)}</p>`:''}
+  <div class="money"><div>الإجمالي<b>${fmt(o.total)}</b></div><div>المدفوع<b>${fmt(o.paid)}</b></div><div>المتبقي<b>${fmt(rem)}</b></div></div>
+  <p class="hint">تاريخ الطلب: ${esc(o.date)}${o.updated?' · آخر تحديث: '+esc(o.updated):''}</p>`;
+}
+$('#trackForm').addEventListener('submit',async e=>{e.preventDefault();
+  const no=$('#tNo').value.trim().toUpperCase(),ph=$('#tPhone').value.trim();
+  if(!no||!ph){$('#tRes').innerHTML='<p class="err">اكتب رقم الطلب ورقم الجوال</p>';return}
+  $('#tRes').innerHTML='<p class="hint">جاري البحث…</p>';
+  try{const j=await api('track',{no,phone:ph});renderTrack(j.order)}
+  catch(er){const m=er.message==='noapi'?'خدمة التتبع ستتوفر قريباً':/fetch|abort|network/i.test(er.message)?'تعذّر الاتصال، حاول مرة أخرى':er.message;$('#tRes').innerHTML=`<p class="err">${esc(m)}</p>`}
+});
+if(location.hash==='#track')setTimeout(()=>$('#track').scrollIntoView(),300);
 const tt=$('#toTop');addEventListener('scroll',()=>tt.classList.toggle('on',scrollY>600),{passive:true});tt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 $('#sendImg').addEventListener('click',()=>send('img'));
 $('#sendPdf').addEventListener('click',()=>send('pdf'));
