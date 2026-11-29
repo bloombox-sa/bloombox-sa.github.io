@@ -317,8 +317,9 @@ dialog .cl{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44
     <button class="btn ghost" type="button" id="saveImg">حفظ الصورة</button>
     <button class="btn ghost" type="button" id="savePdf">حفظ PDF</button>
   </div>
-  <a class="btn wa" id="doneWa" href="#" style="width:100%;margin-top:10px">إرسال الطلب لواتساب المصنع</a>
-  <p class="hint" style="margin-top:8px">يُحفظ ملف الطلب على جهازك ويفتح محادثة المصنع، أرفق الصورة من زر المرفقات ثم أرسل. احتفظ برقم الطلب لتتبعه.</p>
+  <button class="btn wa" type="button" id="doneWa" style="width:100%;margin-top:10px">مشاركة الطلب على واتساب</button>
+  <p class="hint" style="margin-top:8px">اختر <b>واتساب</b> ثم محادثة <b>بلوم بوكس 0547727425</b>، وتنرسل صورة الطلب مع رقمه.</p>
+  <p class="hint" style="margin:4px 0 0">ما لقيت المصنع في القائمة؟ <a href="#" id="openChat">افتح محادثة المصنع أولاً</a> ثم ارجع وشارك الطلب.</p>
   <div class="send" style="margin-top:6px">
     <a class="btn ghost" href="#track" id="doneTrack">تتبع طلبك</a>
     <button class="btn ghost" type="button" id="doneClose">إغلاق</button>
@@ -427,7 +428,12 @@ const dl=(blob,name)=>{try{const a=document.createElement('a');a.href=URL.create
 function pdfBlob(c){const pdf=new window.jspdf.jsPDF({unit:'px',format:[c.width,c.height],orientation:'portrait',hotfixes:['px_scaling']});pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,c.width,c.height);return pdf.output('blob')}
 $('#saveImg').addEventListener('click',()=>{if(last){dl(last.png,last.no+'.png');last.saved=true;toast('تم حفظ صورة الطلب')}});
 $('#savePdf').addEventListener('click',()=>{if(!last)return;if(!window.jspdf){toast('تعذّر تجهيز PDF، احفظ الصورة');return}dl(pdfBlob(last.canvas),last.no+'.pdf');last.saved=true;toast('تم حفظ ملف PDF')});
-$('#doneWa').addEventListener('click',e=>{e.preventDefault();if(!last)return;if(!last.saved){dl(last.png,last.no+'.png');last.saved=true}toast('جاري فتح واتساب المصنع…');setTimeout(()=>{location.href=last.wa},900)});
+$('#doneWa').addEventListener('click',()=>{if(!last)return;
+  const file=new File([last.png],last.no+'.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],text:last.text}).catch(e=>{if(e.name!=='AbortError')fallbackWa()});return}
+  fallbackWa();});
+function fallbackWa(){if(!last.saved){dl(last.png,last.no+'.png');last.saved=true}toast('حُفظت صورة الطلب، أرفقها في محادثة المصنع');setTimeout(()=>{location.href=last.wa},900)}
+$('#openChat').addEventListener('click',e=>{e.preventDefault();if(last)location.href=last.wa});
 $('#doneClose').addEventListener('click',()=>done.close());
 $('#doneTrack').addEventListener('click',()=>done.close());
 async function send(){
@@ -447,7 +453,7 @@ async function send(){
   const png=await new Promise(r=>c.toBlob(r,'image/png'));
   const count=cart.reduce((a,i)=>a+i.qty,0);
   const text=`رقم الطلب: ${no}\nاسم العميل: ${cust.name}\nعدد الألبومات: ${count}\nالإجمالي: ${fmt(total())}`;
-  last={no,canvas:c,png,saved:false,wa:'https://wa.me/'+WA+'?text='+encodeURIComponent(text)};
+  last={no,canvas:c,png,text,saved:false,wa:'https://wa.me/'+WA+'?text='+encodeURIComponent(text)};
   try{localStorage.setItem('bb_last',JSON.stringify({no,phone:cust.phone}));localStorage.removeItem('bb_pending')}catch(e){}
   pending=null;cart=[];save();$('#covers').value=0;render();
   $('#tNo').value=no;$('#tPhone').value=cust.phone;
