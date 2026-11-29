@@ -228,7 +228,7 @@ dialog .cl{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44
         </div>
       </div>
       <div class="f"><label for="size">المقاس</label><select id="size"></select></div>
-      <div class="f" id="matWrap"><span class="lb">الخامة</span>
+      <div class="f" id="matWrap"><span class="lb">نوع الخامة</span>
         <div class="seg">
           <label><input type="radio" name="mat" value="جلد"><span>جلد</span></label>
           <label><input type="radio" name="mat" value="مخمل"><span>مخمل</span></label>
@@ -278,7 +278,7 @@ dialog .cl{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44
         <button class="btn" type="button" id="sendImg">إرسال الطلب كصورة</button>
         <button class="btn ghost" type="button" id="sendPdf">إرسال الطلب كـ PDF</button>
       </div>
-      <p class="hint">بعد الضغط اختر واتساب وأرسل الملف لرقم المصنع 0547727425. إذا لم تظهر المشاركة، يُحفظ الملف على جهازك ويُفتح واتساب لترفقه.</p>
+      <p class="hint">عند الضغط يُحفظ ملف طلبك على جهازك، ويفتح واتساب المصنع 0547727425 مباشرة وفيه رسالة الطلب. أرفق الملف من زر المرفقات ثم أرسل.</p>
     </div>
   </div>
 </div></section>
@@ -345,7 +345,7 @@ let shape=null;
 function setShape(s){shape=s;$('#shapeThumb').innerHTML=`<img src="${s.img}" alt="">`;$('#shapeName').textContent=s.name}
 function setType(t){document.querySelector(`input[name=type][value=${t}]`).checked=true;onType()}
 function curType(){return document.querySelector('input[name=type]:checked').value}
-function onType(){const t=curType(),prev=$('#size').value;$('#size').innerHTML='<option value="">اختر المقاس</option>'+SIZES[t].map(s=>`<option value="${s.k}">${esc(s.t)} — ${s.p} ريال</option>`).join('');if(SIZES[t].some(s=>s.k===prev))$('#size').value=prev;$('#matWrap').classList.toggle('hidden',t==='wood');updPrice()}
+function onType(){const t=curType(),prev=$('#size').value;$('#size').innerHTML='<option value="">اختر المقاس</option>'+SIZES[t].map(s=>`<option value="${s.k}">${esc(s.t)} — ${s.p} ريال</option>`).join('');if(SIZES[t].some(s=>s.k===prev))$('#size').value=prev;updPrice()}
 function sizeObj(){return SIZES[curType()].find(s=>s.k===$('#size').value)}
 function q(){return Math.max(1,parseInt($('#qty').value)||1)}
 function updPrice(){const s=sizeObj();$('#itemPrice').textContent=s?fmt(s.p*q())+(q()>1?` (${q()} × ${s.p})`:''):'—'}
@@ -370,8 +370,8 @@ function render(){
 $('#items').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){cart.splice(+d.dataset.del,1);save();render()}});
 $('#covers').addEventListener('input',render);
 document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{$('#covers').value=Math.max(0,covers()+ +b.dataset.c);render()}));
-$('#itemForm').addEventListener('submit',e=>{e.preventDefault();const t=curType(),s=sizeObj(),mat=t==='wood'?'خشب وزجاج':(document.querySelector('input[name=mat]:checked')||{}).value,color=$('#color').value.trim(),nm=$('#names').value,nt=$('#namesTxt').value.trim();
-  const err=!shape?'اختر شكل البوكس من المعرض أو أرفق صورة':!s?'اختر المقاس':!mat?'اختر الخامة':!color?'اكتب اللون المطلوب':(nm!=='بدون أسماء'&&!nt)?'اكتب الأسماء والتاريخ':'';
+$('#itemForm').addEventListener('submit',e=>{e.preventDefault();const t=curType(),s=sizeObj(),mat=(document.querySelector('input[name=mat]:checked')||{}).value,color=$('#color').value.trim(),nm=$('#names').value,nt=$('#namesTxt').value.trim();
+  const err=!shape?'اختر شكل البوكس من المعرض أو أرفق صورة':!s?'اختر المقاس':!mat?'اختر نوع الخامة (جلد، مخمل، قماش)':!color?'اكتب اللون المطلوب':(nm!=='بدون أسماء'&&!nt)?'اكتب الأسماء والتاريخ':'';
   $('#itemErr').textContent=err;if(err)return;
   cart.push({img:shape.img,name:shape.name,custom:shape.custom,type:t,typeT:TYPE[t],sizeT:s.t,price:s.p,mat,color,names:nm,namesTxt:nm==='بدون أسماء'?'':nt,qty:q(),note:$('#itemNote').value.trim()});
   save();render();$('#color').value='';$('#namesTxt').value='';$('#itemNote').value='';$('#qty').value=1;updPrice();
@@ -417,13 +417,13 @@ async function buildCanvas(no,date,cust){
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 let pending=null;try{pending=JSON.parse(localStorage.getItem('bb_pending')||'null')}catch(e){}
 const done=$('#done');
-function finish(no,cust,text,shared){
+function finish(no,cust,text,shared,waUrl){
   try{localStorage.setItem('bb_last',JSON.stringify({no,phone:cust.phone}));localStorage.removeItem('bb_pending')}catch(e){}
   pending=null;cart=[];save();$('#covers').value=0;render();
   $('#tNo').value=no;$('#tPhone').value=cust.phone;
   $('#doneNo').textContent=no;
-  $('#doneMsg').textContent=shared?'احتفظ بهذا الرقم لتتبع طلبك من قسم «تتبع طلبك».':'حُفظ ملف الطلب على جهازك. افتح واتساب المصنع وأرفقه، واحتفظ برقم الطلب للتتبع.';
-  $('#doneWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(text+(shared?'':'\n(مرفق ملف الطلب)'));
+  $('#doneMsg').textContent='حُفظ ملف الطلب على جهازك. إذا لم يُفتح واتساب المصنع تلقائياً اضغط الزر، وأرفق الملف في المحادثة. واحتفظ برقم الطلب للتتبع.';
+  $('#doneWa').href=waUrl||('https://wa.me/'+WA+'?text='+encodeURIComponent(text));
   try{done.showModal()}catch(e){}
 }
 $('#doneClose').addEventListener('click',()=>done.close());
@@ -445,10 +445,13 @@ async function send(kind){
   if(kind==='pdf'&&window.jspdf){const pdf=new window.jspdf.jsPDF({unit:'px',format:[c.width,c.height],orientation:'portrait',hotfixes:['px_scaling']});pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,c.width,c.height);blob=pdf.output('blob');file=new File([blob],no+'.pdf',{type:'application/pdf'})}
   else{blob=await new Promise(r=>c.toBlob(r,'image/png'));file=new File([blob],no+'.png',{type:'image/png'})}
   const count=cart.reduce((a,i)=>a+i.qty,0);
-  const text=`طلب جديد — بلوم بوكس\nالاسم: ${cust.name}\nرقم الطلب: ${no}\nعدد البوكسات: ${count}\nالإجمالي: ${fmt(total())}`;
-  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});finish(no,cust,text,true);return}}catch(e){if(e.name==='AbortError')return}
+  const lines=cart.map((i,n)=>`${n+1}) ${i.sizeT} · ${i.mat} · ${i.color} · الكمية ${i.qty}`).join('\n');
+  const text=`طلب جديد — بلوم بوكس\nرقم الطلب: ${no}\nالاسم: ${cust.name}\nالجوال: ${cust.phone}\nالمدينة: ${cust.city}\n\n${lines}${covers()?`\nكفرات A6: ${covers()}`:''}\n\nعدد البوكسات: ${count}\nالإجمالي: ${fmt(total())}\n\n(مرفق ملف الطلب ${kind==='pdf'?'PDF':'صورة'})`;
   try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove()}catch(e){}
-  finish(no,cust,text,false);
+  const waUrl='https://wa.me/'+WA+'?text='+encodeURIComponent(text);
+  finish(no,cust,text,false,waUrl);
+  toast('حُفظ ملف الطلب، جاري فتح واتساب المصنع…');
+  setTimeout(()=>{location.href=waUrl},1300);
 }
 /* tracking */
 try{const l=JSON.parse(localStorage.getItem('bb_last')||'null');if(l){$('#tNo').value=l.no;$('#tPhone').value=l.phone}}catch(e){}
